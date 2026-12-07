@@ -1,6 +1,6 @@
 # English Quest
 
-Site pessoal de acompanhamento de estudo de inglês: teste de nivelamento, XP/patentes, sequência, cronômetro, Dojo (significado, digitação, escuta, ditado), mapa de etapas e salvamento online.
+Site pessoal de acompanhamento de estudo de inglês: teste de nivelamento, XP/patentes, sequência, cronômetro, Arena (significado, digitação, escuta, ditado), mapa de etapas e salvamento online.
 
 ## Arquivos
 - `index.html`: o site inteiro (sem build).

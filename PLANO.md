@@ -40,7 +40,7 @@ Livre: ~20:30 às 22:00 em dias úteis + fins de semana. Estudo ativo máximo ~1
 | Seg / Qua / Sex | Gramática do tópico mais fraco (30 min) + 3 frases digitadas sem corretor + 10 cards novos |
 | Ter / Qui | Leitura no Kindle ou livro graduado (30 min) + cards novos |
 | Sábado | Revisão dos cards difíceis + episódio de série com **legenda em inglês** (40 min) |
-| Domingo | Imersão livre (jogo ou anime em inglês) + Dojo 10 min |
+| Domingo | Imersão livre (jogo ou anime em inglês) + Arena 10 min |
 | Escrita | 1 parágrafo por semana, enviado aqui para correção |
 
 Regras que seguram a constância:
@@ -77,7 +77,7 @@ Regras que seguram a constância:
 ### Ler
 - **Kindle:** dicionário embutido (toque na palavra), **Vocabulary Builder** (lista as palavras buscadas) e Word Wise. Comece com livros graduados (Oxford Bookworms, Penguin Readers, versões "easy").
 - **Readlang** (web, tem plano gratuito) para textos da internet.
-- **Tonho Book Reader:** ideia para depois: botão "mandar palavra para o deck do site" usando o mesmo formato do import do Dojo.
+- **Tonho Book Reader:** ideia para depois: botão "mandar palavra para o deck do site" usando o mesmo formato do import do Arena.
 
 ### Vocabulário
 - **Anki** (AnkiDroid no celular, grátis). Prefira palavras que você **encontrou** em texto/série a listas soltas. Tenha 1 deck de frequência (procure "Oxford 3000" ou "4000 Essential English Words" no AnkiWeb) só como base.
@@ -87,7 +87,7 @@ Regras que seguram a constância:
 ### Ouvir
 - **Podcasts:** BBC *6 Minute English*, *English Learning for Curious Minds*, *Luke's English Podcast* (mais avançado).
 - **Música:** use o Lyrics Training ou a letra no Genius: ótimo com rock.
-- **Dojo do site:** ditado com voz do navegador (a qualidade depende do aparelho).
+- **Arena do site:** ditado com voz do navegador (a qualidade depende do aparelho).
 
 ### Jogar
 - Troque o idioma do **Switch** e dos jogos que você conhece bem (Pokémon, Danganronpa, Souls-like, RPGs de turno) para inglês. Jogo conhecido + texto simples = ótima porta de entrada.
@@ -96,7 +96,7 @@ Regras que seguram a constância:
 ## 6. Como usar o site junto com o plano
 
 - **Hoje:** cronômetro, minutos de estudo/imersão, missões do dia.
-- **Dojo:** 10 minutos por dia (significado, digitação, escuta, ditado). Palavra acertada 3 vezes seguidas vira "aprendida".
+- **Arena:** 10 minutos por dia (significado, digitação, escuta, ditado). Palavra acertada 3 vezes seguidas vira "aprendida".
 - **Teste:** refaça a cada 6–8 semanas.
 - **Mapa:** marque os checkpoints de cada etapa só quando for verdade.
 - **Salvamento online:** entre com e-mail e senha para sincronizar PC da empresa, notebook e celular.

@@ -129,7 +129,7 @@ window.DECK_SEED = [
 window.MISSIONS = {
   daily: ['Revisões do Anki no almoço', '10 cards novos', '2–3 frases digitadas (sem corretor)', 'Podcast na academia (ouvir sem ler)'],
   week: [
-    ['Imersão livre: jogo, anime ou série em inglês (60 min)', 'Dojo: 10 minutos'],
+    ['Imersão livre: jogo, anime ou série em inglês (60 min)', 'Arena: 10 minutos'],
     ['Gramática: 1 tópico fraco do teste (30 min)'],
     ['Leitura: capítulo no Kindle ou livro graduado (30 min)'],
     ['Gramática: exercícios do tópico + escrever 3 frases (30 min)'],
@@ -140,19 +140,19 @@ window.MISSIONS = {
 };
 
 window.STAGES = [
-  {id:'s0', n:'Fase 0 · Diagnóstico e hábito', d:'Descobrir o ponto de partida e travar a rotina.', c:[
+  {id:'s0', n:'Fase 0 · Intake (diagnóstico e hábito)', d:'Descobrir o ponto de partida e travar a rotina.', c:[
     'Fazer o teste de nivelamento do site', 'Enviar um texto escrito para avaliação no chat', 'Fechar 7 dias seguidos de estudo',
     'Instalar o Language Reactor e testar em um episódio', 'Trocar o idioma de pelo menos 1 jogo para inglês']},
-  {id:'s1', n:'Etapa 1 · B1 sólido', d:'Gramática estável e primeiros conteúdos sem pausa a cada frase.', c:[
+  {id:'s1', n:'Etapa 1 · The Escape (B1 sólido)', d:'Gramática estável e primeiros conteúdos sem pausa a cada frase.', c:[
     '1.500 palavras conhecidas', 'Ler 5 livros graduados (Kindle ou outro)', 'Entender ~80% de um podcast de nível intermediário',
     'Escrever 1 parágrafo por semana durante 4 semanas', 'Ver um episódio com legenda em inglês pausando menos de 10 vezes']},
-  {id:'s2', n:'Etapa 2 · B2', d:'Séries e livros de verdade, fala funcional.', c:[
+  {id:'s2', n:'Etapa 2 · The Hunt (B2)', d:'Séries e livros de verdade, fala funcional.', c:[
     '3.000 palavras conhecidas', 'Primeiro livro NÃO graduado terminado', 'Série inteira (temporada) com legenda em inglês',
     'Escrever um e-mail profissional de 150 palavras sem erro grave', 'Primeira conversa de 15 minutos em inglês']},
-  {id:'s3', n:'Etapa 3 · C1', d:'Consumir sem depender de legenda ou dicionário.', c:[
+  {id:'s3', n:'Etapa 3 · Dark Passenger (C1)', d:'Consumir sem depender de legenda ou dicionário.', c:[
     '5.000 palavras conhecidas', 'Jogar um RPG ou souls-like em inglês sem consultar', 'Série sem legenda entendendo ~70%',
     'Ler um romance de 300+ páginas', 'Conversa de 30 minutos com tutor ou nativo']},
-  {id:'s4', n:'Etapa 4 · Desenvoltura', d:'Fazer tudo em inglês: trabalho, lazer, debate.', c:[
+  {id:'s4', n:'Etapa 4 · Final Cut (desenvoltura)', d:'Fazer tudo em inglês: trabalho, lazer, debate.', c:[
     'Reunião ou apresentação de trabalho em inglês', 'Ler notícia/artigo longo sem dicionário', 'Filme sem legenda entendendo quase tudo',
     'Debater um tema complexo por 30+ minutos', 'Escrever texto longo (500+ palavras) com poucos erros']}
 ];
