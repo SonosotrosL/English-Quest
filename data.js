@@ -102,40 +102,20 @@ window.WRITING = [
   'Tell a story: the last time something went wrong at work or on a trip. (Past tenses.)'
 ];
 
-window.DECK_SEED = [
-  ['reduce','reduzir','We need to reduce costs.'],['improve','melhorar','I want to improve my English.'],
-  ['achieve','alcançar (um objetivo)','She achieved her goal.'],['avoid','evitar','Try to avoid the traffic.'],
-  ['suggest','sugerir','I suggest we leave early.'],['require','exigir / requerer','This job requires experience.'],
-  ['afford','ter condições de pagar','I can\'t afford a new phone.'],['borrow','pegar emprestado','Can I borrow your pen?'],
-  ['lend','emprestar','Could you lend me some money?'],['rent','alugar','They rent a small flat.'],
-  ['deal with','lidar com','How do you deal with stress?'],['look forward to','aguardar com expectativa','I look forward to meeting you.'],
-  ['give up','desistir','Never give up on your dreams.'],['carry out','realizar / executar','They carried out an experiment.'],
-  ['figure out','descobrir / entender','I can\'t figure out this problem.'],['turn down','recusar','He turned down the offer.'],
-  ['come up with','ter (uma ideia)','She came up with a great plan.'],['although','embora','Although it was late, we kept working.'],
-  ['however','no entanto','It is cheap; however, it is not good.'],['therefore','portanto','He was sick; therefore, he stayed home.'],
-  ['actually','na verdade (≠ atualmente)','Actually, I prefer tea.'],['eventually','por fim (≠ eventualmente)','Eventually, he found the truth.'],
-  ['pretend','fingir (≠ pretender)','He pretended to be asleep.'],['realize','perceber (≠ realizar)','I realized I was wrong.'],
-  ['attend','comparecer / assistir (aula)','Did you attend the meeting?'],['enough','suficiente','We don\'t have enough time.'],
-  ['whether','se (dúvida)','I don\'t know whether he will come.'],['reliable','confiável','He is a reliable person.'],
-  ['harmful','prejudicial','Smoking is harmful to health.'],['challenge','desafio','This is a big challenge.'],
-  ['approach','abordagem','We need a new approach.'],['purpose','propósito','What is the purpose of the visit?'],
-  ['benefit','benefício','The job has many benefits.'],['issue','questão / problema','We need to fix this issue.'],
-  ['shortage','escassez','There is a water shortage.'],['threat','ameaça','Pollution is a threat to nature.'],
-  ['trust','confiar / confiança','I trust you.'],['guilty','culpado','The jury found him guilty.'],
-  ['escape','fugir / escapar','The prisoners tried to escape.'],['reveal','revelar','The report reveals the truth.']
-].map(a => ({en:a[0], pt:a[1], ex:a[2], streak:0, learned:false}));
+/* A lista de palavras (com níveis) fica em words.js */
+
 
 /* Missões por dia da semana (0 = domingo) */
 window.MISSIONS = {
   daily: ['Revisões do Anki no almoço', '10 cards novos', '2–3 frases digitadas (sem corretor)', 'Podcast na academia (ouvir sem ler)'],
   week: [
     ['Imersão livre: jogo, anime ou série em inglês (60 min)', 'Arena: 10 minutos'],
-    ['Gramática: 1 tópico fraco do teste (30 min)'],
-    ['Leitura: capítulo no Kindle ou livro graduado (30 min)'],
-    ['Gramática: exercícios do tópico + escrever 3 frases (30 min)'],
-    ['Leitura: continuar o livro e marcar palavras novas (30 min)'],
-    ['Gramática: revisar o tópico da semana + 1 parágrafo escrito (30 min)'],
-    ['Revisar cards difíceis', 'Episódio de Dexter / Prison Break / From / Hannibal com legenda em inglês (40 min)']
+    ['Gramática: 1 tópico fraco do teste (15–20 min)'],
+    ['Leitura: capítulo no Kindle ou livro graduado (15–20 min)'],
+    ['Gramática: exercícios do tópico + escrever 3 frases (15–20 min)'],
+    ['Leitura: continuar o livro e marcar palavras novas (15–20 min)'],
+    ['Gramática: revisar o tópico da semana + 1 parágrafo escrito (15–20 min)'],
+    ['Revisar cards difíceis', 'Episódio de Dexter / Prison Break / From / Hannibal com legenda em inglês (episódio, ~40 min)']
   ]
 };
 

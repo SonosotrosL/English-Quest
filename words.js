@@ -1,0 +1,57 @@
+/* English Quest · lista de palavras da Arena, com nível (2=A2, 3=B1, 4=B2, 5=C1).
+   A Arena escolhe palavras do seu nível (último teste) e do nível acima. Para ampliar, é só adicionar linhas. */
+window.WORDS = [
+ /* A2 */
+ ['improve','melhorar','I want to improve my English.',2],['avoid','evitar','Try to avoid the traffic.',2],['suggest','sugerir','I suggest we leave early.',2],
+ ['borrow','pegar emprestado','Can I borrow your pen?',2],['lend','emprestar','Could you lend me some money?',2],['rent','alugar','They rent a small flat.',2],
+ ['give up','desistir','Never give up on your dreams.',2],['although','embora','Although it was late, we kept working.',2],['however','no entanto','It is cheap; however, it is not good.',2],
+ ['enough','suficiente','We don\'t have enough time.',2],['trust','confiar / confiança','I trust you.',2],
+ ['receive','receber','I received your message.',2],['decide','decidir','We decided to stay home.',2],['prefer','preferir','I prefer tea to coffee.',2],
+ ['forget','esquecer','Don\'t forget your keys.',2],['remember','lembrar','I remember his name.',2],['invite','convidar','They invited me to the party.',2],
+ ['arrive','chegar','We arrive at six.',2],['wake up','acordar','I wake up at seven.',2],['get dressed','vestir-se','Get dressed, we\'re late.',2],
+ ['catch a bus','pegar um ônibus','I catch the bus at the corner.',2],['quite','bastante','It\'s quite cold today.',2],['maybe','talvez','Maybe we can meet tomorrow.',2],
+ ['afraid of','com medo de','I\'m afraid of spiders.',2],['worried about','preocupado com','She is worried about the exam.',2],['excited about','empolgado com','I\'m excited about the trip.',2],
+ ['bored with','entediado com','He is bored with his job.',2],['satisfied with','satisfeito com','I\'m not satisfied with the result.',2],['mistake','erro','Everyone makes mistakes.',2],
+ ['guess','adivinhar / achar','Guess what happened!',2],['during','durante','I fell asleep during the movie.',2],['among','entre (vários)','He is among the best players.',2],
+ /* B1 */
+ ['reduce','reduzir','We need to reduce costs.',3],['achieve','alcançar (um objetivo)','She achieved her goal.',3],['require','exigir / requerer','This job requires experience.',3],
+ ['afford','ter condições de pagar','I can\'t afford a new phone.',3],['deal with','lidar com','How do you deal with stress?',3],['look forward to','aguardar com expectativa','I look forward to meeting you.',3],
+ ['figure out','descobrir / entender','I can\'t figure out this problem.',3],['therefore','portanto','He was sick; therefore, he stayed home.',3],
+ ['actually','na verdade (≠ atualmente)','Actually, I prefer tea.',3],['eventually','por fim (≠ eventualmente)','Eventually, he found the truth.',3],
+ ['pretend','fingir (≠ pretender)','He pretended to be asleep.',3],['realize','perceber (≠ realizar)','I realized I was wrong.',3],
+ ['attend','comparecer / assistir (aula)','Did you attend the meeting?',3],['whether','se (dúvida)','I don\'t know whether he will come.',3],
+ ['reliable','confiável','He is a reliable person.',3],['harmful','prejudicial','Smoking is harmful to health.',3],['challenge','desafio','This is a big challenge.',3],
+ ['approach','abordagem','We need a new approach.',3],['purpose','propósito','What is the purpose of the visit?',3],['benefit','benefício','The job has many benefits.',3],
+ ['issue','questão / problema','We need to fix this issue.',3],['threat','ameaça','Pollution is a threat to nature.',3],['guilty','culpado','The jury found him guilty.',3],
+ ['escape','fugir / escapar','The prisoners tried to escape.',3],['reveal','revelar','The report reveals the truth.',3],
+ ['suspect','suspeito / suspeitar','The police have two suspects.',3],['evidence','prova / evidência','There is no evidence against him.',3],['witness','testemunha','She was a witness to the crime.',3],
+ ['victim','vítima','The victim was found at home.',3],['arrest','prender','They arrested him last night.',3],['prison','prisão','He spent ten years in prison.',3],
+ ['guard','guarda','The guard locked the door.',3],['hide','esconder','Where did you hide the keys?',3],['chase','perseguir','The police chased the car.',3],
+ ['steal','roubar','Someone stole my wallet.',3],['lie','mentir / mentira','Don\'t lie to me.',3],['blame','culpar','Don\'t blame yourself.',3],
+ ['forgive','perdoar','I can\'t forgive him.',3],['regret','arrepender-se','I regret saying that.',3],['promise','prometer','I promise I\'ll call you.',3],
+ ['warn','avisar / alertar','I warned him about the danger.',3],['depend on','depender de','It depends on the weather.',3],['agree with','concordar com','I agree with you.',3],
+ ['succeed','ter sucesso','She succeeded in her plan.',3],['increase','aumentar','Prices increased last year.',3],
+ /* B2 */
+ ['carry out','realizar / executar','They carried out an experiment.',4],['turn down','recusar','He turned down the offer.',4],['come up with','ter (uma ideia)','She came up with a great plan.',4],
+ ['shortage','escassez','There is a water shortage.',4],['convict','condenar (declarar culpado)','He was convicted of murder.',4],['alibi','álibi','He had a perfect alibi.',4],
+ ['ransom','resgate (valor pago)','They demanded a ransom.',4],['accomplice','cúmplice','The accomplice was never found.',4],['bribe','suborno / subornar','He tried to bribe the guard.',4],
+ ['betray','trair','She betrayed her best friend.',4],['haunt','assombrar','The memory still haunts him.',4],['ruthless','impiedoso','A ruthless killer.',4],
+ ['cunning','astuto','The fox is a cunning animal.',4],['reluctant','relutante','He was reluctant to help.',4],['overcome','superar','She overcame many obstacles.',4],
+ ['cope with','lidar com (adversidade)','How do you cope with pressure?',4],['rely on','contar com / depender de','You can rely on me.',4],['put up with','tolerar','I can\'t put up with this noise.',4],
+ ['turn out','acabar sendo / resultar','It turned out to be a lie.',4],['end up','acabar (em)','We ended up in a small town.',4],['set up','montar / armar','They set up a trap.',4],
+ ['break into','invadir / arrombar','Someone broke into the house.',4],['get away with','sair impune de','He got away with murder.',4],['fall apart','desmoronar','Their plan fell apart.',4],
+ ['stand out','se destacar','Her work really stands out.',4],['cut back on','reduzir (gastos, consumo)','I\'m cutting back on sugar.',4],['on purpose','de propósito','He did it on purpose.',4],
+ ['by accident','sem querer','I deleted it by accident.',4],['whereas','enquanto (contraste)','He is tall, whereas his brother is short.',4],['nevertheless','mesmo assim','It was risky; nevertheless, we tried.',4],
+ ['furthermore','além disso','Furthermore, it is cheaper.',4],['insight','percepção profunda','The book gives great insight into the case.',4],['outcome','resultado','We are happy with the outcome.',4],
+ ['drawback','desvantagem','The only drawback is the price.',4],
+ /* C1 */
+ ['ubiquitous','onipresente','Smartphones are ubiquitous.',5],['mitigate','atenuar / mitigar','We must mitigate the risks.',5],['ambiguous','ambíguo','The answer was deliberately ambiguous.',5],
+ ['scrutiny','escrutínio','The company is under scrutiny.',5],['reluctance','relutância','He agreed with some reluctance.',5],['resilient','resiliente','Children are often resilient.',5],
+ ['meticulous','meticuloso','He is meticulous about details.',5],['elusive','esquivo / difícil de alcançar','The killer remained elusive.',5],['bleak','sombrio / desolador','The future looks bleak.',5],
+ ['haunting','perturbador / inesquecível','A haunting melody.',5],['ominous','agourento','An ominous silence fell.',5],['flaw','falha / defeito','The plan has a fatal flaw.',5],
+ ['compelling','convincente / cativante','A compelling argument.',5],['overwhelming','avassalador','An overwhelming majority.',5],['undermine','minar / enfraquecer','Rumours undermined his authority.',5],
+ ['thrive','prosperar','Plants thrive in this climate.',5],['hinder','atrapalhar / dificultar','Rain hindered the search.',5],['deteriorate','deteriorar','His health deteriorated quickly.',5],
+ ['dismiss','descartar / demitir','She dismissed the idea.',5],['staggering','espantoso','A staggering amount of money.',5],['subtle','sutil','A subtle difference.',5],
+ ['notorious','notório (em sentido ruim)','A notorious criminal.',5],['blatant','flagrante','A blatant lie.',5],['remorse','remorso','He showed no remorse.',5],['deceit','engano / fraude','The deceit was discovered.',5]
+];
+window.DECK_SEED = window.WORDS.map(a => ({en: a[0], pt: a[1], ex: a[2], l: a[3], streak: 0, learned: false}));

@@ -106,3 +106,11 @@ Regras que seguram a constância:
 - **Constância > intensidade.** No japonês, o gargalo foi estudar 9 de 31 dias, e não capacidade. Aqui vale o mesmo.
 - **Produção:** só consumir leva a "entendo mas não consigo escrever". Por isso as frases digitadas diárias.
 - O teste só mede o que consegue medir. Leve textos ao chat de vez em quando.
+
+## 8. Comparação com testes anteriores (Gemini, out–nov) e ajustes
+
+- **Mesmo nível nas duas fontes:** B1 (gramática B1+, leitura B1+, vocabulário A2+, escrita B1−). O B2+ do teste do site foi inflado (escuta chutada, áudio falhando).
+- **Os mesmos erros aparecem nas duas fontes:** it are, -s da 3ª pessoa, before to travel, even that, have afraid, depends the type, in/on (phone, horse), comma splice. Prova de que são padrões, não descuidos.
+- **Ajustes feitos no site:** modo Arena "Meus erros" (37 itens tirados dos seus textos, os que você erra voltam mais), 8 tópicos de gramática semanais com link de vídeo, aba de canais do YouTube.
+- **Orçamento de tempo realista:** ~15–20 min ativos em casa + imersão em pausas, ônibus e almoço. Metas padrão: 40 min estudo / 60 min imersão. Com esse ritmo, conte com 3+ anos até C1; com 1h/dia ativo, ~2 anos.
+- **Recomendação:** em Config, marque Escrita = B1 e refaça o teste com o áudio funcionando.

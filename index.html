@@ -203,7 +203,16 @@ dialog h2{margin-bottom:6px}dialog p{margin-bottom:14px;color:var(--mute)}dialog
 .rank .disp{font-size:2.3rem;font-weight:400;letter-spacing:.04em}
 #lvUp .r{font-size:3rem;font-weight:400}
 h2,h3{letter-spacing:.01em}
-body.flash::after{content:'';position:fixed;inset:0;background:rgba(200,220,255,.18);z-index:9;pointer-events:none;animation:fadeIn .15s reverse}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tool{display:block;padding:18px;border-radius:22px;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.3s}
+.tool:hover{transform:translateY(-6px);border-color:var(--sakura);background:rgba(255,77,90,.1);box-shadow:0 20px 40px -20px rgba(225,29,46,.5)}
+.tool .tag{font-size:.68rem;font-weight:900;letter-spacing:.1em;color:var(--teal)}
+.tool b{display:block;font-size:1.08rem;margin:4px 0}.tool p{color:var(--mute);font-size:.86rem}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:10px}
+.citem{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.citem p{margin-top:6px}
+.sch td:first-child{white-space:nowrap;color:var(--sakura2);font-weight:700}
+.tip{padding:12px 16px;border-radius:14px;background:rgba(255,193,94,.1);border-left:3px solid var(--gold);margin-top:10px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -271,6 +280,8 @@ body.flash::after{content:'';position:fixed;inset:0;background:rgba(200,220,255,
  <button data-t="dojo"><i>⚔️</i>Arena</button>
  <button data-t="teste"><i>📝</i>Teste</button>
  <button data-t="mapa"><i>🗺️</i>Mapa</button>
+ <button data-t="conq"><i>🏆</i>Conquistas</button>
+ <button data-t="tools"><i>🧰</i>Ferramentas</button>
  <button data-t="config"><i>⚙️</i>Config</button>
  <span id="ink"></span>
 </div></nav>
@@ -315,7 +326,8 @@ body.flash::after{content:'';position:fixed;inset:0;background:rgba(200,220,255,
 <!-- DOJO -->
 <section class="tab" id="t-dojo">
   <div class="card">
-    <div class="seg" id="dMode"><button data-m="mc" class="on">Significado</button><button data-m="type">Digitação</button><button data-m="listen">Escuta</button><button data-m="dict">Ditado</button></div>
+    <div class="seg" id="dMode"><button data-m="mc" class="on">Significado</button><button data-m="type">Digitação</button><button data-m="listen">Escuta</button><button data-m="dict">Ditado</button><button data-m="err">Meus erros</button></div>
+    <div class="row" style="margin-top:14px;justify-content:center"><span class="sm mu">Nível das palavras:</span><select id="aLvl" style="width:auto"><option value="auto">Automático (seu nível do teste)</option><option value="2">A2</option><option value="3">B1</option><option value="4">B2</option><option value="5">C1</option></select></div>
     <div class="dj" id="dArea"></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
@@ -330,8 +342,27 @@ body.flash::after{content:'';position:fixed;inset:0;background:rgba(200,220,255,
 <!-- MAPA -->
 <section class="tab" id="t-mapa">
   <div id="stages"></div>
-  <h2 style="margin-top:20px">Conquistas <span class="mu sm" id="achCount"></span></h2>
+</section>
+
+<!-- CONQUISTAS -->
+<section class="tab" id="t-conq">
+  <div class="card" id="achHead"></div>
   <div class="ach" id="achs"></div>
+</section>
+
+<!-- FERRAMENTAS -->
+<section class="tab" id="t-tools">
+  <div class="card"><h3>Ferramentas <small class="mu sm">os links podem mudar com o tempo</small></h3><div class="tools" id="toolsGrid"></div></div>
+  <div class="card"><h3>O que assistir, ler e jogar</h3><p class="mu sm">Níveis aproximados. Regra: áudio em inglês + legenda EM INGLÊS. Se você precisa consultar mais de 1 palavra por minuto, está difícil demais: escolha algo um nível abaixo. A disponibilidade varia por região e serviço.</p><div id="contentArea"></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Rotina semanal</h3><table class="sch" id="routine"></table></div>
+    <div class="card"><h3>Configurações do Anki</h3>
+      <table class="sch"><tr><th>Opção</th><th>Valor</th></tr>
+      <tr><td>Novos cards por dia</td><td><b>10</b> (suba para 15 só depois de 7 dias seguidos)</td></tr>
+      <tr><td>Máximo de revisões por dia</td><td><b>200</b> ou mais. Não baixe esse limite</td></tr></table>
+      <p class="tip">Se acumular mais de 150 revisões atrasadas, pause os cards novos até zerar. Isso protege a sua constância.</p>
+      <p class="tip">Regra de ouro: nunca falte dois dias seguidos. No dia ruim, faça só 10 minutos.</p></div>
+  </div>
 </section>
 
 <!-- CONFIG -->
@@ -365,6 +396,9 @@ body.flash::after{content:'';position:fixed;inset:0;background:rgba(200,220,255,
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="words.js"></script>
+<script src="tools.js"></script>
+<script src="errors.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -381,10 +415,11 @@ const CFG=window.EQ_CONFIG||{};
 
 /* ===== ESTADO ===== */
 function defaults(){return{days:{},deck:window.DECK_SEED.map(c=>({...c})),tests:[],manual:{writing:0,speaking:0},
- goals:{study:75,imm:60},wordGoal:{n:3000,date:iso(addDays(new Date(),365))},extraWords:0,ach:{},checks:{},timer:null,
- maxStreak:0,dictPerfect:0,seen:[],ttsRate:.95,started:today(),updated:0}}
+ goals:{study:40,imm:60},wordGoal:{n:3000,date:iso(addDays(new Date(),365))},extraWords:0,ach:{},checks:{},timer:null,
+ maxStreak:0,dictPerfect:0,seen:[],ttsRate:.95,arenaLvl:'auto',started:today(),updated:0}}
 let S=loadLocal();
-function loadLocal(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return Object.assign(defaults(),o)}catch(e){return defaults()}}
+function seedFix(o){const m=new Map(o.deck.map(c=>[c.en.toLowerCase(),c]));window.DECK_SEED.forEach(w=>{const c=m.get(w.en.toLowerCase());if(!c)o.deck.push({...w});else if(c.l==null&&w.l)c.l=w.l});return o}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return seedFix(Object.assign(defaults(),o))}catch(e){return defaults()}}
 function saveLocal(){S.updated=Date.now();localStorage.setItem(KEY,JSON.stringify(S));checkAch();schedulePush()}
 const D=(k=today())=>S.days[k]||(S.days[k]={study:0,imm:0,words:0,dojo:0,xp:0,m:{}});
 const dget=k=>S.days[k]||{study:0,imm:0,words:0,dojo:0,xp:0,m:{}};
@@ -392,10 +427,10 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.te
 function dlg(html){const d=$('#dlg');d.innerHTML=html;if(!d.open)d.showModal();return d}
 
 /* ===== MÉTRICAS ===== */
-function stats(){let study=0,imm=0,dojo=0,words=0,xp=0,n=0;
- for(const k in S.days){const d=S.days[k];study+=d.study||0;imm+=d.imm||0;dojo+=d.dojo||0;words+=d.words||0;xp+=d.xp||0;if((d.study||0)+(d.imm||0)>0)n++}
+function stats(){let study=0,imm=0,dojo=0,words=0,xp=0,n=0,missions=0,maxDay=0;
+ for(const k in S.days){const d=S.days[k];study+=d.study||0;imm+=d.imm||0;dojo+=d.dojo||0;words+=d.words||0;xp+=d.xp||0;missions+=Object.keys(d.m||{}).length;maxDay=Math.max(maxDay,(d.study||0)+(d.imm||0));if((d.study||0)+(d.imm||0)>0)n++}
  const learned=S.deck.filter(c=>c.learned).length;
- return{study,imm,dojo,xp,n,learned,words:(S.extraWords||0)+words+learned,hours:(study+imm)/60}}
+ return{study,imm,dojo,xp,n,learned,missions,maxDay,words:(S.extraWords||0)+words+learned,hours:(study+imm)/60}}
 const active=k=>{const d=dget(k);return(d.study||0)+(d.imm||0)>=10};
 function streak(){let d=new Date();if(!active(iso(d)))d=addDays(d,-1);let s=0,guard=0;
  while(guard++<2000){if(active(iso(d))){s++;d=addDays(d,-1)}else if(active(iso(addDays(d,-1)))){d=addDays(d,-1)}else break}
@@ -467,28 +502,49 @@ function renderJourney(){const st=stats(),sk=streak();
  const cur=wk[7],prev=wk[6];$('#weekSum').innerHTML=`<p>Esta semana: <b>${cur} min</b></p><p class="mu">Semana anterior: ${prev} min</p><p class="sm mu" style="margin-top:8px">${cur>=prev?'Ritmo igual ou melhor que o da semana passada.':'Abaixo da semana passada. Mais 15 minutos por dia já fecha a diferença.'}</p>`}
 
 /* ===== TTS ===== */
-let voices=[];function loadVoices(){if('speechSynthesis' in window)voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices()}
-function speak(t,rate){if(!('speechSynthesis' in window))return toast('Este navegador não tem voz de síntese.');
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=voices.find(v=>/en-US/i.test(v.lang))||voices[0];if(v)u.voice=v;u.rate=rate||S.ttsRate||.95;speechSynthesis.speak(u)}
+let voices=[],bestVoice=null,warned=false;
+function pickVoice(){if(!('speechSynthesis' in window))return;voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+ bestVoice=voices.find(v=>/natural|online/i.test(v.name)&&/en[-_](US|GB)/i.test(v.lang))||voices.find(v=>/Google US English/i.test(v.name))||voices.find(v=>/en[-_]US/i.test(v.lang))||voices[0]||null}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();
+ const warm=()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}removeEventListener('pointerdown',warm)};addEventListener('pointerdown',warm)}
+function speak(t,rate,tries=0){if(!('speechSynthesis' in window))return toast('Este navegador não tem voz de síntese.');
+ pickVoice();if(!voices.length&&!warned){warned=true;toast('Nenhuma voz em inglês neste aparelho: o áudio pode sair com sotaque errado.')}
+ speechSynthesis.cancel();
+ setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang=bestVoice?bestVoice.lang:'en-US';if(bestVoice)u.voice=bestVoice;u.rate=rate||S.ttsRate||.95;
+  let started=false;u.onstart=()=>{started=true};u.onerror=()=>{if(tries<2)speak(t,rate,tries+1)};
+  speechSynthesis.speak(u);
+  setTimeout(()=>{if(!started&&tries<2)speak(t,rate,tries+1)},900)},150)}
 
 /* ===== DOJO ===== */
 let dm='mc',cur=null,answered=false,lastEn='';
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim().replace(/^to /,'');
 function lcsRatio(a,b){const x=norm(a).split(' '),y=norm(b).split(' ');const m=x.length,n=y.length;const dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=x[i-1]===y[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);return n?dp[m][n]/n:0}
-function nextCard(){const pool=S.deck.filter(c=>c.en!==lastEn);const un=pool.filter(c=>!c.learned);const src=un.length&&Math.random()<.8?un:pool;return src[Math.floor(Math.random()*src.length)]}
+let lastErrId='';
+function pickErr(){const E=window.ERRORS,st=S.errStat||{};let t=0;const w=E.map(e=>{const s=st[e.id]||{r:0,m:0};const v=e.id===lastErrId?0:Math.max(.25,1+2*s.m-.5*s.r);t+=v;return v});let r=Math.random()*t;for(let i=0;i<E.length;i++){r-=w[i];if(r<=0&&w[i]>0)return E[i]}return E[0]}
+function userLvl(){const t=S.tests[S.tests.length-1];return t&&t.skills.vocab!=null?Math.max(2,Math.min(5,Math.floor(t.skills.vocab)||2)):3}
+function targetLvl(){return(!S.arenaLvl||S.arenaLvl==='auto')?userLvl():+S.arenaLvl}
+function nextCard(){const L=targetLvl(),r=Math.random(),tl=r<.55?L:r<.85?Math.min(5,L+1):Math.max(2,L-1);
+ const base=S.deck.filter(c=>c.en!==lastEn),pick=f=>{const p=base.filter(f);return p.length?p:null};
+ const pool=pick(c=>c.l===tl&&!c.learned)||pick(c=>c.l==null&&!c.learned)||pick(c=>c.l===L&&!c.learned)||pick(c=>!c.learned)||base;
+ return pool[Math.floor(Math.random()*pool.length)]}
 function dojoResult(ok,card){const d=D();if(ok){d.dojo++;d.xp+=3;card.streak=(card.streak||0)+1;if(card.streak>=3&&!card.learned){card.learned=true;toast('Palavra aprendida: '+card.en)}}else card.streak=0;saveLocal();renderHero()}
 function renderArena(){const a=$('#dArea');answered=false;
- $('#deckInfo').innerHTML=`${S.deck.length} cards · ${S.deck.filter(c=>c.learned).length} aprendidos (3 acertos seguidos). Fonte: seu deck + importados.`;
+ $('#deckInfo').innerHTML=`${S.deck.length} cards · ${S.deck.filter(c=>c.learned).length} aprendidos (3 acertos seguidos). Foco atual: <b>${LV[targetLvl()]}</b> (55%), nível acima (30%) e um pouco abaixo (15%). Cards importados do Anki entram em qualquer nível.`;$('#aLvl').value=S.arenaLvl||'auto';
  $$('#dMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===dm));
  if(!S.deck.length){a.innerHTML='<p class="mu">Deck vazio. Importe um arquivo do Anki.</p>';return}
  if(dm==='dict'){const src=[...S.deck.filter(c=>c.ex).map(c=>c.ex),...window.QB.dict.map(d=>d.au)];cur={au:src[Math.floor(Math.random()*src.length)]};
   a.innerHTML=`<p class="mu">Ouça e digite exatamente o que ouvir.</p><div class="row" style="justify-content:center;margin:12px 0"><button class="btn g" id="dPlay">🔊 Ouvir</button><button class="btn" id="dSlow">🐢 Devagar</button></div><textarea id="dIn" placeholder="Digite aqui…"></textarea><div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" id="dChk">Conferir</button></div><div class="fb" id="dFb"></div>`;
   $('#dPlay').onclick=()=>speak(cur.au);$('#dSlow').onclick=()=>speak(cur.au,.7);$('#dChk').onclick=chkDict;setTimeout(()=>speak(cur.au),200);return}
+ if(dm==='err'){const e=pickErr();cur=e;lastErrId=e.id;const op=shuffle(e.o);
+  a.innerHTML=`<p class="mu sm">Seus erros reais, tirados dos seus próprios textos e do teste.</p><h3 style="margin-top:8px">${esc(e.q)}</h3><div class="opts" style="grid-template-columns:1fr">${op.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" id="dFb"></div>`;
+  $$('#dArea .opts button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=b.dataset.o===e.o[0];b.classList.add(ok?'ok':'no');
+   $$('#dArea .opts button').forEach(x=>{x.disabled=true;if(x.dataset.o===e.o[0])x.classList.add('ok')});
+   S.errStat=S.errStat||{};const s=S.errStat[e.id]||(S.errStat[e.id]={r:0,m:0});if(ok){s.r++;D().dojo++;D().xp+=3}else{s.r=0;s.m++}saveLocal();renderHero();
+   const f=$('#dFb');f.className='fb '+(ok?'ok':'no');f.innerHTML=(ok?'✔ Correto! ':'✘ A correta é: <b>'+esc(e.o[0])+'</b> ')+'<div class="sm mu" style="margin-top:6px">'+esc(e.r)+'</div><div style="margin-top:10px"><button class="btn p" id="dNext">Próximo</button></div>';$('#dNext').onclick=renderArena});return}
  cur=nextCard();lastEn=cur.en;
  if(dm==='mc'||dm==='listen'){const wr=shuffle(S.deck.filter(c=>c.pt!==cur.pt)).slice(0,3).map(c=>c.pt),op=shuffle([cur.pt,...wr]);
-  const head=dm==='mc'?`<div class="big">${esc(cur.en)}</div>`:`<div class="big">🔊</div><button class="btn g" id="dPlay">Ouvir de novo</button>`;
+  const head=dm==='mc'?`<div class="big">${esc(cur.en)}</div><span class="chip">${cur.l?LV[cur.l]:'importada'}</span>`:`<div class="big">🔊</div><button class="btn g" id="dPlay">Ouvir de novo</button>`;
   a.innerHTML=`${head}<p class="mu sm">${dm==='mc'?'O que significa?':'Ouça e escolha o significado'}</p><div class="opts">${op.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" id="dFb"></div>`;
   if(dm==='listen'){$('#dPlay').onclick=()=>speak(cur.en);setTimeout(()=>speak(cur.en),200)}
   $$('#dArea .opts button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=b.dataset.o===cur.pt;b.classList.add(ok?'ok':'no');if(!ok)$$('#dArea .opts button').forEach(x=>{if(x.dataset.o===cur.pt)x.classList.add('ok')});
@@ -501,6 +557,7 @@ function fbNext(ok,typed){const f=$('#dFb');f.className='fb '+(ok?'ok':'no');
 function chkDict(){if(answered)return renderArena();const r=lcsRatio($('#dIn').value,cur.au);answered=true;const ok=r>=.9,f=$('#dFb');
  if(ok){const d=D();d.dojo++;d.xp+=5;if(r===1)S.dictPerfect++;saveLocal();renderHero()}
  f.className='fb '+(ok?'ok':'no');f.innerHTML=`${ok?'✔':'✘'} ${Math.round(r*100)}% de acerto.<div class="sm mu" style="margin:6px 0">Frase: <b>${esc(cur.au)}</b></div><button class="btn p" id="dNext">Próxima</button>`;$('#dNext').onclick=renderArena;$('#dChk').textContent='Próxima'}
+$('#aLvl').onchange=()=>{S.arenaLvl=$('#aLvl').value;saveLocal();renderArena()};
 $('#dMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;dm=b.dataset.m;renderArena()};
 $('#ankiFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();let add=0;const have=new Set(S.deck.map(c=>c.en.toLowerCase()));
  txt.split(/\r?\n/).forEach(l=>{if(!l||l[0]==='#')return;const c=l.split('\t').map(x=>x.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim());if(c.length<2||!c[0]||!c[1])return;if(have.has(c[0].toLowerCase()))return;have.add(c[0].toLowerCase());S.deck.push({en:c[0],pt:c[1],ex:c[2]||'',streak:0,learned:false});add++});
@@ -516,38 +573,40 @@ const REC={grammar:'Estudar 1 tópico por vez (lista abaixo) e digitar 3 frases 
  typing:'Ditados diários no Arena e frases digitadas sem corretor. Treina ortografia e escuta ao mesmo tempo.'};
 let T=null;
 function pickSet(arr,n){const un=arr.filter(x=>!S.seen.includes(x.id));return shuffle(un.length>=n?un:arr).slice(0,n)}
-function buildTest(){const it=[],B=window.QB;
+function buildTest(noAudio){const it=[],B=window.QB;
  for(let l=1;l<=5;l++){pickSet(B.grammar.filter(x=>x.l===l),2).forEach(x=>it.push({...x,s:'grammar',k:'mc',pid:x.id}))}
  for(let l=1;l<=5;l++){pickSet(B.vocab.filter(x=>x.l===l),2).forEach(x=>it.push({...x,s:'vocab',k:'mc',pid:x.id}))}
  for(let l=2;l<=5;l++){const p=pickSet(B.reading.filter(x=>x.l===l),1)[0];p.qs.forEach((q,i)=>it.push({id:p.id+'.'+i,pid:p.id,s:'reading',k:'mc',l,passage:p.text,q:q.q,o:q.o,t:'Leitura '+LV[l]}))}
- for(let l=1;l<=5;l++){pickSet(B.listening.filter(x=>x.l===l),2).forEach(x=>it.push({...x,s:'listening',k:'mc',pid:x.id}))}
- for(let l=2;l<=5;l++){pickSet(B.dict.filter(x=>x.l===l),1).forEach(x=>it.push({...x,s:'typing',k:'dict',pid:x.id,t:'Ditado '+LV[l]}))}
+ if(!noAudio)for(let l=1;l<=5;l++){pickSet(B.listening.filter(x=>x.l===l),2).forEach(x=>it.push({...x,s:'listening',k:'mc',pid:x.id}))}
+ if(!noAudio)for(let l=2;l<=5;l++){pickSet(B.dict.filter(x=>x.l===l),1).forEach(x=>it.push({...x,s:'typing',k:'dict',pid:x.id,t:'Ditado '+LV[l]}))}
  return it}
 function levelFrom(items){let lvl=0;for(let l=1;l<=5;l++){const g=items.filter(x=>x.l===l);if(!g.length)continue;const acc=g.reduce((a,x)=>a+x.ok,0)/g.length;if(acc>=.6)lvl=l;else{if(acc>=.3)lvl+=.5;break}}return lvl}
 function renderTestHome(){const last=S.tests[S.tests.length-1];
- let h=`<div class="warn"><b>Leia antes:</b> este teste é uma <b>triagem</b> de ~40 questões (cerca de 25 min). Ele erra por cerca de meio nível para cima ou para baixo. Para fechar o diagnóstico, faça também a parte de escrita aqui embaixo e leve o texto ao chat com o Claude. Use fones de ouvido e não consulte nada. Se não souber, marque <b>Não sei</b>: chute atrapalha o resultado.</div>
- <div class="card"><h2>Teste de nivelamento</h2><p class="mu" style="margin-bottom:12px">Gramática, vocabulário, leitura, escuta e ditado digitado, de A1 a C1. Cada vez que você refaz, o site prioriza questões que você ainda não viu.</p><button class="btn p" id="tStart">Começar o teste</button></div>`;
+ let h=`<div class="warn"><b>Leia antes:</b> este teste é uma <b>triagem</b> de ~40 questões (cerca de 25 min). Ele erra por cerca de meio nível para cima ou para baixo. Para fechar o diagnóstico, faça também a parte de escrita aqui embaixo e leve o texto ao chat com o Claude. Use fones de ouvido e não consulte nada. O teste só libera depois que você confirmar que o áudio toca bem; se ele falhar no meio, toque em Ouvir de novo. Se não souber, marque <b>Não sei</b>: chute atrapalha o resultado.</div>
+ <div class="card"><h2>Teste de nivelamento</h2><p class="mu" style="margin-bottom:12px">Gramática, vocabulário, leitura, escuta e ditado digitado, de A1 a C1. Cada vez que você refaz, o site prioriza questões que você ainda não viu.</p><div class="row" style="margin-bottom:12px"><button class="btn g" id="aTest">🔊 Testar áudio</button><button class="btn" id="aOk">Ouvi claramente</button><span class="sm mu" id="aMsg">Toque em Testar áudio e confirme se ouviu a frase inteira.</span></div><div class="row"><button class="btn p" id="tStart" disabled>Começar o teste</button><button class="btn s" id="tNoAudio">Fazer sem áudio (escuta e ditado não serão medidos)</button></div></div>`;
  if(last)h+=resultHtml(last,false);
- if(S.tests.length>1)h+=`<div class="card" style="margin-top:14px"><h3>Histórico</h3><table><tr><th>Data</th><th>Geral</th>${SK_ORDER.map(s=>`<th>${SK_NAME[s].split(' ')[0]}</th>`).join('')}</tr>${[...S.tests].reverse().map(t=>`<tr><td>${t.date}</td><td><b>${lvName(t.overall)}</b></td>${SK_ORDER.map(s=>`<td>${lvName(t.skills[s]||0)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ if(S.tests.length>1)h+=`<div class="card" style="margin-top:14px"><h3>Histórico</h3><table><tr><th>Data</th><th>Geral</th>${SK_ORDER.map(s=>`<th>${SK_NAME[s].split(' ')[0]}</th>`).join('')}</tr>${[...S.tests].reverse().map(t=>`<tr><td>${t.date}</td><td><b>${lvName(t.overall)}</b></td>${SK_ORDER.map(s=>`<td>${t.skills[s]==null?'—':lvName(t.skills[s])}</td>`).join('')}</tr>`).join('')}</table></div>`;
  h+=`<div class="card" style="margin-top:14px"><h2>Parte 2 · Escrita (avaliada no chat)</h2><p class="mu sm" style="margin-bottom:10px">Escolha um tema, escreva SEM tradutor nem corretor e copie para o chat. O Claude corrige e estima seu nível de escrita; depois você anota em Config.</p><select id="wpSel">${window.WRITING.map((w,i)=>`<option value="${i}">${esc(w)}</option>`).join('')}</select><textarea id="wpTxt" placeholder="Escreva aqui…" style="margin-top:10px;min-height:140px"></textarea><div class="row" style="margin-top:10px"><button class="btn g" id="wpCopy">Copiar pedido de correção</button><span class="sm mu" id="wpCnt">0 palavras</span></div></div>`;
  $('#testArea').innerHTML=h;
- $('#tStart')&&($('#tStart').onclick=startTest);
+ $('#aTest').onclick=()=>speak('The quick brown fox jumps over the lazy dog. Can you hear me clearly?',.9);
+ $('#aOk').onclick=()=>{$('#tStart').disabled=false;$('#aMsg').textContent='Áudio confirmado.'};
+ $('#tStart').onclick=()=>startTest(false);$('#tNoAudio').onclick=()=>startTest(true);
  const tx=$('#wpTxt');tx.oninput=()=>{$('#wpCnt').textContent=(tx.value.trim()?tx.value.trim().split(/\s+/).length:0)+' palavras'};
  $('#wpCopy').onclick=async()=>{const txt=`Corrija meu texto de inglês e estime meu nível de escrita (CEFR). Liste meus erros recorrentes por categoria e diga o que treinar.\n\nTema: ${window.WRITING[$('#wpSel').value]}\n\nMeu texto:\n${tx.value}`;try{await navigator.clipboard.writeText(txt);toast('Copiado! Cole no chat com o Claude.')}catch(e){tx.select();toast('Não consegui copiar automaticamente.')}}}
-function startTest(){T={items:buildTest(),i:0,ans:[],plays:0};renderQ()}
+function startTest(noAudio){T={items:buildTest(noAudio===true),i:0,ans:[],plays:0,noAudio:noAudio===true};renderQ()}
 function renderQ(){const q=T.items[T.i],n=T.items.length;let h=`<div class="card"><div class="xpl"><span>${SK_NAME[q.s]} · questão ${T.i+1}/${n}</span><span>${LV[q.l]}</span></div><div class="bar" style="margin-bottom:16px"><i style="width:${T.i/n*100}%"></i></div>`;
  T.plays=0;
- if(q.s==='listening'||q.k==='dict')h+=`<div class="row" style="margin-bottom:12px"><button class="btn g" id="qPlay">🔊 Ouvir</button><span class="sm mu" id="qPl">3 reproduções restantes</span></div>`;
+ if(q.s==='listening'||q.k==='dict')h+=`<div class="row" style="margin-bottom:12px"><button class="btn g" id="qPlay">🔊 Ouvir</button><span class="sm mu" id="qPl">4 reproduções restantes</span></div>`;
  if(q.passage)h+=`<div class="psg">${esc(q.passage)}</div>`;
- if(q.k==='mc'){T.opt=shuffle(q.o);h+=`<h3>${esc(q.q)}</h3><div class="opts">${T.opt.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}<button data-i="-1" style="color:var(--mu)">Não sei</button></div>`}
+ if(q.k==='mc'){T.opt=shuffle(q.o);const lis=q.s==='listening';h+=(lis?'<p class="mu sm" id="qHint">Toque em Ouvir. A pergunta aparece depois do primeiro áudio.</p><div id="qBody" style="display:none">':'')+`<h3>${esc(q.q)}</h3><div class="opts">${T.opt.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}<button data-i="-1" style="color:var(--mu)">Não sei</button></div>`+(lis?'</div>':'')}
  else h+=`<h3>Ouça e digite a frase exatamente como entendeu.</h3><textarea id="qIn" placeholder="Digite aqui…"></textarea><div style="margin-top:10px"><button class="btn p" id="qNext">Próxima</button> <button class="btn s" id="qSkip">Não sei</button></div>`;
  $('#testArea').innerHTML=h+'</div>';
- const pl=$('#qPlay');if(pl)pl.onclick=()=>{if(T.plays>=3)return;T.plays++;speak(q.au,.9);$('#qPl').textContent=(3-T.plays)+' reproduções restantes'};
+ const pl=$('#qPlay');if(pl)pl.onclick=()=>{if(T.plays>=4)return;T.plays++;speak(q.au,.9);const b=$('#qBody');if(b){b.style.display='';$('#qHint').style.display='none'}$('#qPl').textContent=(4-T.plays)+' reproduções restantes'};
  if(q.k==='mc')$$('#testArea .opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;T.ans.push({q,pick:i<0?null:T.opt[i],ok:i>=0&&T.opt[i]===q.o[0]?1:0});nextQ()});
  else{$('#qNext').onclick=()=>{const v=$('#qIn').value;const r=lcsRatio(v,q.au);T.ans.push({q,pick:v,ok:r>=.9?1:r>=.6?.5:0,r});nextQ()};$('#qSkip').onclick=()=>{T.ans.push({q,pick:null,ok:0,r:0});nextQ()}}}
 function nextQ(){T.i++;if('speechSynthesis' in window)speechSynthesis.cancel();if(T.i>=T.items.length)return finishTest();renderQ();toTabs()}
 function finishTest(){const A=T.ans,skills={};
- SK_ORDER.forEach(s=>{const it=A.filter(a=>a.q.s===s).map(a=>({l:a.q.l,ok:a.ok}));skills[s]=levelFrom(it)});
+ SK_ORDER.forEach(s=>{const it=A.filter(a=>a.q.s===s).map(a=>({l:a.q.l,ok:a.ok}));skills[s]=it.length?levelFrom(it):null});
  const overall=levelFrom(A.map(a=>({l:a.q.l,ok:a.ok})));
  const wrong=A.filter(a=>a.ok<1&&a.q.t).map(a=>a.q.t);
  const dict=A.filter(a=>a.q.k==='dict'),dAcc=dict.length?Math.round(dict.reduce((x,a)=>x+(a.r||0),0)/dict.length*100):0;
@@ -557,32 +616,43 @@ function finishTest(){const A=T.ans,skills={};
  const rev=A.filter(a=>a.ok<1&&a.q.k==='mc').map(a=>`<tr><td>${LV[a.q.l]}</td><td>${esc(a.q.q)}</td><td>${a.pick===null?'<span class="mu">não sei</span>':esc(a.pick)}</td><td><b>${esc(a.q.o[0])}</b></td></tr>`).join('');
  $('#testArea').innerHTML=resultHtml(rec,true)+(rev?`<div class="card" style="margin-top:14px"><h3>Revisão das erradas</h3><table><tr><th>Nív.</th><th>Questão</th><th>Você</th><th>Certa</th></tr>${rev}</table></div>`:'')+`<div class="row" style="margin-top:14px"><button class="btn" id="tBack">Voltar</button></div>`;
  $('#tBack').onclick=renderTestHome;toTabs()}
-function resultHtml(r,fresh){const sk=SK_ORDER.map(s=>[s,r.skills[s]]),min=Math.min(...sk.map(x=>x[1])),weak=sk.filter(x=>x[1]<=min+.01||x[1]<r.overall-.5).map(x=>x[0]);
+function resultHtml(r,fresh){const sk=SK_ORDER.map(s=>[s,r.skills[s]]).filter(x=>x[1]!=null),min=Math.min(...sk.map(x=>x[1])),weak=sk.filter(x=>x[1]<=min+.01||x[1]<r.overall-.5).map(x=>x[0]);
  const topics={};r.wrong.forEach(t=>topics[t]=(topics[t]||0)+1);const tl=Object.entries(topics).sort((a,b)=>b[1]-a[1]).slice(0,8);
  return`<div class="card" style="margin-top:14px"><h2>${fresh?'Resultado':'Último resultado'} · ${r.date}</h2>
  <div class="row" style="margin-bottom:14px"><div class="badge"><small>Nível estimado</small><b>${lvName(r.overall)}</b></div>${sk.map(x=>`<div class="badge"><small>${SK_NAME[x[0]].split(' ')[0]}</small><b>${lvName(x[1])}</b></div>`).join('')}</div>
- <p class="sm mu">Estimativa de triagem (${r.n} questões${r.dnk?`, ${r.dnk} "não sei"`:''}). Ditado: ${r.dictAcc}% de acerto médio. "+" = parte do nível seguinte já aparece. Não mede escrita livre nem fala: leve um texto ao chat.</p>
+ <p class="sm mu">Estimativa de triagem (${r.n} questões${r.dnk?`, ${r.dnk} "não sei"`:''}). ${r.skills.typing==null?'Escuta e ditado não foram medidos (sem áudio).':'Ditado: '+r.dictAcc+'% de acerto médio.'} "+" = parte do nível seguinte já aparece. Não mede escrita livre nem fala: leve um texto ao chat.</p>
  <h3 style="margin-top:14px">Pontos fracos</h3>${weak.map(w=>`<p class="sm" style="margin-bottom:6px"><b>${SK_NAME[w]}:</b> ${REC[w]}</p>`).join('')}
  ${tl.length?`<h3 style="margin-top:14px">Tópicos para reforçar</h3><div>${tl.map(x=>`<span class="chip">${esc(x[0])}${x[1]>1?' ×'+x[1]:''}</span>`).join('')}</div>`:''}</div>`}
 
 /* ===== MAPA / CONQUISTAS ===== */
+const mk=(n,d,f,v,t)=>({n,d,f,v,t});
+const stageDone=i=>window.STAGES[i].c.every((_,k)=>S.checks[window.STAGES[i].id+k]);
 const ACH=[
- {n:'Primeiro passo',d:'Registrar o primeiro estudo',f:s=>s.n>=1},{n:'Aquecendo',d:'3 dias seguidos',f:()=>S.maxStreak>=3},
- {n:'Semana de ferro',d:'7 dias seguidos',f:()=>S.maxStreak>=7},{n:'Hábito formado',d:'14 dias seguidos',f:()=>S.maxStreak>=14},
- {n:'Um mês firme',d:'30 dias seguidos',f:()=>S.maxStreak>=30},{n:'Inabalável',d:'60 dias seguidos',f:()=>S.maxStreak>=60},{n:'100 dias',d:'100 dias seguidos',f:()=>S.maxStreak>=100},
- {n:'10 horas',d:'10h totais',f:s=>s.hours>=10},{n:'50 horas',d:'50h totais',f:s=>s.hours>=50},{n:'100 horas',d:'100h totais',f:s=>s.hours>=100},
- {n:'250 horas',d:'250h totais',f:s=>s.hours>=250},{n:'500 horas',d:'500h totais',f:s=>s.hours>=500},{n:'1000 horas',d:'1000h totais',f:s=>s.hours>=1000},
- {n:'100 palavras',d:'100 palavras',f:s=>s.words>=100},{n:'500 palavras',d:'500 palavras',f:s=>s.words>=500},{n:'1000 palavras',d:'1.000 palavras',f:s=>s.words>=1000},
- {n:'2000 palavras',d:'2.000 palavras',f:s=>s.words>=2000},{n:'3000 palavras',d:'3.000 palavras',f:s=>s.words>=3000},{n:'5000 palavras',d:'5.000 palavras',f:s=>s.words>=5000},
- {n:'Diagnóstico',d:'Fazer o teste de nivelamento',f:()=>S.tests.length>=1},{n:'Medindo evolução',d:'Refazer o teste',f:()=>S.tests.length>=2},
- {n:'Arena 100',d:'100 acertos no Arena',f:s=>s.dojo>=100},{n:'Arena 500',d:'500 acertos no Arena',f:s=>s.dojo>=500},
- {n:'Ouvido afiado',d:'Ditado com 100%',f:()=>S.dictPerfect>=1},{n:'Imersão 10h',d:'10h de imersão',f:s=>s.imm>=600},{n:'Imersão 100h',d:'100h de imersão',f:s=>s.imm>=6000},
- {n:'Nível 10',d:'Chegar ao nível 10',f:s=>levelOf(s.xp)>=10},{n:'Nível 25',d:'Chegar ao nível 25',f:s=>levelOf(s.xp)>=25}];
+ mk('Primeiro passo','Registrar o primeiro estudo',s=>s.n>=1),
+ ...[[3,'Aquecendo'],[7,'Semana de ferro'],[14,'Hábito formado'],[30,'Um mês firme'],[60,'Inabalável'],[100,'Cem dias de fuga']].map(([t,n])=>mk(n,t+' dias seguidos',()=>S.maxStreak>=t,()=>S.maxStreak,t)),
+ ...[[10,'Primeira ronda'],[50,'Prisioneiro dedicado'],[100,'Cem horas'],[250,'Caso aberto'],[500,'Veterano'],[1000,'Mil horas']].map(([t,n])=>mk(n,t+' horas totais',s=>s.hours>=t,s=>s.hours,t)),
+ ...[[100,'100 palavras'],[500,'500 palavras'],[1000,'1.000 palavras'],[2000,'2.000 palavras'],[3000,'3.000 palavras'],[5000,'5.000 palavras']].map(([t,n])=>mk(n,t+' palavras conhecidas',s=>s.words>=t,s=>s.words,t)),
+ mk('Imersão 10h','10h de imersão',s=>s.imm>=600,s=>s.imm,600),mk('Imersão 100h','100h de imersão',s=>s.imm>=6000,s=>s.imm,6000),
+ mk('Arena 100','100 acertos na Arena',s=>s.dojo>=100,s=>s.dojo,100),mk('Arena 500','500 acertos na Arena',s=>s.dojo>=500,s=>s.dojo,500),
+ mk('Colecionador','50 palavras aprendidas na Arena',s=>s.learned>=50,s=>s.learned,50),
+ mk('Missão cumprida','50 missões concluídas',s=>s.missions>=50,s=>s.missions,50),mk('Operação completa','200 missões concluídas',s=>s.missions>=200,s=>s.missions,200),
+ mk('Maratona','120 minutos em um único dia',s=>s.maxDay>=120,s=>s.maxDay,120),
+ mk('Diagnóstico','Fazer o teste de nivelamento',()=>S.tests.length>=1),mk('Medindo evolução','Refazer o teste',()=>S.tests.length>=2),
+ mk('Texto corrigido','Ter a escrita avaliada no chat (Config)',()=>S.manual.writing>0),
+ mk('Ouvido afiado','Ditado com 100% de acerto',()=>S.dictPerfect>=1),
+ mk('Intake concluído','Terminar a Fase 0 do Mapa',()=>stageDone(0)),mk('The Escape','Terminar a Etapa 1 do Mapa',()=>stageDone(1)),
+ mk('The Hunt','Terminar a Etapa 2 do Mapa',()=>stageDone(2)),mk('Dark Passenger','Terminar a Etapa 3 do Mapa',()=>stageDone(3)),
+ mk('Nível 10','Chegar ao nível 10',s=>levelOf(s.xp)>=10,s=>levelOf(s.xp),10),mk('Nível 25','Chegar ao nível 25',s=>levelOf(s.xp)>=25,s=>levelOf(s.xp),25)];
 function checkAch(){const s=stats();ACH.forEach(a=>{if(!S.ach[a.n]&&a.f(s)){S.ach[a.n]=today();toast('🏆 '+a.n)}})}
 function renderMap(){let cur=-1;const prog=window.STAGES.map(st=>st.c.filter((_,i)=>S.checks[st.id+i]).length/st.c.length);prog.forEach((p,i)=>{if(cur<0&&p<1)cur=i});
- $('#stages').innerHTML=window.STAGES.map((st,si)=>`<div class="stage ${prog[si]===1?'done':si===cur?'cur':''}"><h2>${st.n}</h2><p class="mu sm" style="margin-bottom:8px">${esc(st.d)}</p><div class="bar" style="margin-bottom:8px"><i style="width:${prog[si]*100}%"></i></div><div class="ms">${st.c.map((c,i)=>`<label><input type="checkbox" data-ck="${st.id+i}" ${S.checks[st.id+i]?'checked':''}><span class="${S.checks[st.id+i]?'done':''}">${esc(c)}</span></label>`).join('')}</div></div>`).join('');
- $('#achs').innerHTML=ACH.map(a=>`<div class="${S.ach[a.n]?'on':''}"><b>${S.ach[a.n]?'🏆':'🔒'} ${a.n}</b>${a.d}</div>`).join('');
- $('#achCount').textContent=Object.keys(S.ach).length+'/'+ACH.length}
+ $('#stages').innerHTML=window.STAGES.map((st,si)=>`<div class="stage ${prog[si]===1?'done':si===cur?'cur':''}"><h2>${st.n}</h2><p class="mu sm" style="margin-bottom:8px">${esc(st.d)}</p><div class="bar" style="margin-bottom:8px"><i style="width:${prog[si]*100}%"></i></div><div class="ms">${st.c.map((c,i)=>`<label><input type="checkbox" data-ck="${st.id+i}" ${S.checks[st.id+i]?'checked':''}><span class="${S.checks[st.id+i]?'done':''}">${esc(c)}</span></label>`).join('')}</div></div>`).join('');}
+function renderAch(){const s=stats(),n=Object.keys(S.ach).length;
+ $('#achHead').innerHTML=`<h2>Conquistas</h2><div class="xpl"><span>${n} de ${ACH.length}</span><span>${Math.round(n/ACH.length*100)}%</span></div><div class="bar"><i style="width:${n/ACH.length*100}%"></i></div>`;
+ $('#achs').innerHTML=ACH.map(a=>{const on=S.ach[a.n],p=a.v?Math.min(1,a.v(s)/a.t):0;return `<div class="${on?'on':''}"><b>${on?'🏆':'🔒'} ${esc(a.n)}</b>${esc(a.d)}${!on&&a.v?`<div class="bar" style="height:6px;margin-top:10px"><i style="width:${p*100}%"></i></div>`:''}${on?`<small style="display:block;color:var(--gold);margin-top:6px">${S.ach[a.n]}</small>`:''}</div>`}).join('')}
+function renderTools(){
+ $('#toolsGrid').innerHTML=window.TOOLS.map(t=>`<a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="tag">${esc(t.tag)}</span><b>${esc(t.name)}</b><p>${esc(t.desc)}</p></a>`).join('');
+ $('#contentArea').innerHTML=window.CONTENT.map(g=>`<h3 style="margin-top:18px">${esc(g.title)}</h3><div class="cgrid">${g.items.map(i=>`<div class="citem"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener" style="color:var(--gold)">${esc(i.n)} ↗</a>`:esc(i.n)}</b><span class="chip" style="white-space:nowrap">${esc(i.l)}</span></div><p class="mu sm">${esc(i.d)}</p></div>`).join('')}</div>`).join('');
+ $('#routine').innerHTML='<tr><th>Quando</th><th>O quê</th></tr>'+window.ROUTINE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}
 $('#stages').onchange=e=>{const k=e.target.dataset.ck;if(!k)return;if(e.target.checked){S.checks[k]=1;D().xp+=25}else delete S.checks[k];saveLocal();renderAll()};
 
 /* ===== CONFIG ===== */
@@ -604,11 +674,11 @@ $('#bReset').onclick=()=>{if(confirm('Apagar TODO o progresso, inclusive a cópi
 let sb=null,user=null,pushTimer=null;
 function setSync(st,msg){const b=$('#syncBtn');b.className='sync '+st;b.title=msg||'';$('#syncTxt').textContent=({off:'Só neste navegador',out:'Entrar para salvar online',ok:'Salvo online',sync:'Sincronizando…',pend:'Salvando…',err:'Erro ao salvar online'})[st]||st}
 function mergeState(L,R){const newer=(L.updated||0)>=(R.updated||0)?L:R,M=Object.assign(defaults(),R,L);
- ['goals','wordGoal','manual','ttsRate','extraWords','timer'].forEach(k=>{if(newer[k]!==undefined)M[k]=newer[k]});
+ ['goals','wordGoal','manual','ttsRate','extraWords','timer','arenaLvl'].forEach(k=>{if(newer[k]!==undefined)M[k]=newer[k]});
  M.days={};new Set([...Object.keys(L.days||{}),...Object.keys(R.days||{})]).forEach(k=>{const a=(L.days||{})[k]||{},b=(R.days||{})[k]||{},o={};['study','imm','words','dojo','xp'].forEach(f=>o[f]=Math.max(a[f]||0,b[f]||0));o.m=Object.assign({},a.m,b.m);M.days[k]=o});
- const dm=new Map();[...(R.deck||[]),...(L.deck||[])].forEach(c=>{const p=dm.get(c.en.toLowerCase());if(!p)dm.set(c.en.toLowerCase(),{...c});else{p.learned=p.learned||c.learned;p.streak=Math.max(p.streak||0,c.streak||0);p.pt=p.pt||c.pt;p.ex=p.ex||c.ex}});M.deck=[...dm.values()];
+ const dm=new Map();[...(R.deck||[]),...(L.deck||[])].forEach(c=>{const p=dm.get(c.en.toLowerCase());if(!p)dm.set(c.en.toLowerCase(),{...c});else{p.learned=p.learned||c.learned;p.streak=Math.max(p.streak||0,c.streak||0);p.pt=p.pt||c.pt;p.ex=p.ex||c.ex;p.l=p.l||c.l}});M.deck=[...dm.values()];
  const tm=new Map();[...(R.tests||[]),...(L.tests||[])].forEach(t=>tm.set(t.id,t));M.tests=[...tm.values()].sort((a,b)=>a.id-b.id);
- M.ach=Object.assign({},R.ach,L.ach);M.checks=Object.assign({},R.checks,L.checks);M.seen=[...new Set([...(L.seen||[]),...(R.seen||[])])];
+ M.errStat=Object.assign({},R.errStat,L.errStat);M.ach=Object.assign({},R.ach,L.ach);M.checks=Object.assign({},R.checks,L.checks);M.seen=[...new Set([...(L.seen||[]),...(R.seen||[])])];
  M.maxStreak=Math.max(L.maxStreak||0,R.maxStreak||0);M.dictPerfect=Math.max(L.dictPerfect||0,R.dictPerfect||0);M.updated=Date.now();return M}
 function schedulePush(){if(!sb||!user)return;clearTimeout(pushTimer);setSync('pend');pushTimer=setTimeout(push,1500)}
 async function push(){if(!sb||!user)return;clearTimeout(pushTimer);setSync('sync');try{const{error}=await sb.from('english_progress').upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()});setSync(error?'err':'ok',error?error.message:'')}catch(e){setSync('err',String(e))}}
@@ -634,7 +704,7 @@ addEventListener('resize',moveInk);
 function show(t){$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));moveInk();history.replaceState(null,'','#'+t);toTabs();renderAll()}
 $$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 function renderAll(){renderHero();const t=($('.tab.on')||{}).id;
- if(t==='t-hoje')renderToday();else if(t==='t-jornada')renderJourney();else if(t==='t-mapa')renderMap();else if(t==='t-config')renderConfig();else if(t==='t-dojo'&&!answered&&!document.activeElement.matches('#dIn'))renderArena();
+ if(t==='t-hoje')renderToday();else if(t==='t-jornada')renderJourney();else if(t==='t-mapa')renderMap();else if(t==='t-conq')renderAch();else if(t==='t-tools')renderTools();else if(t==='t-config')renderConfig();else if(t==='t-dojo'&&!answered&&!document.activeElement.matches('#dIn'))renderArena();
  else if(t==='t-teste'&&!T)renderTestHome();renderTimer()}
 (function deco(){
  let sd=7;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -654,10 +724,9 @@ function renderAll(){renderHero();const t=($('.tab.on')||{}).id;
   R.forEach(p=>{x.moveTo(p.x,p.y);x.lineTo(p.x-p.l*.18,p.y+p.l);p.y+=p.v;p.x-=p.v*.18;if(p.y>H){p.y=-20;p.x=Math.random()*(W+200)}});x.stroke();
   F.forEach(p=>{p.y-=.18;p.x+=Math.sin(p.d+t/1800)*.35;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}const a=.25+.5*Math.abs(Math.sin(p.d+t/900));x.beginPath();x.fillStyle='rgba('+p.c+','+a+')';x.shadowBlur=14;x.shadowColor='rgba('+p.c+',.9)';x.arc(p.x,p.y,p.r,0,6.28);x.fill()});
   requestAnimationFrame(loop)})(0);
- setInterval(()=>{if(Math.random()<.35){document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),180)}},14000);
- setTimeout(moveInk,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInk)
+  setTimeout(moveInk,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInk)
 })();
-const h0=location.hash.slice(1);show(['hoje','jornada','dojo','teste','mapa','config'].includes(h0)?h0:'hoje');
+const h0=location.hash.slice(1);show(['hoje','jornada','dojo','teste','mapa','conq','tools','config'].includes(h0)?h0:'hoje');
 initSync();
 </script>
 </body>
