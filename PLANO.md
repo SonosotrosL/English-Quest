@@ -114,3 +114,14 @@ Regras que seguram a constância:
 - **Ajustes feitos no site:** modo Arena "Meus erros" (37 itens tirados dos seus textos, os que você erra voltam mais), 8 tópicos de gramática semanais com link de vídeo, aba de canais do YouTube.
 - **Orçamento de tempo realista:** ~15–20 min ativos em casa + imersão em pausas, ônibus e almoço. Metas padrão: 40 min estudo / 60 min imersão. Com esse ritmo, conte com 3+ anos até C1; com 1h/dia ativo, ~2 anos.
 - **Recomendação:** em Config, marque Escrita = B1 e refaça o teste com o áudio funcionando.
+
+## 9. Material do plano anterior, agora no site
+
+Da pasta do Gemini entraram em **Ferramentas**: Yomitan, Textractor, Fluentcards, NotebookLM, Mochi, AnkiConnect, Kindle (Oxford + Vocabulary Builder), apps oficiais de mangá, KOReader. Em **conteúdo**: livros do seu gosto (romantasy, dark romance, terror), visual novels e jogos de história, mangá/manhwa e canais de gameplay (ManlyBadassHero, Gab Smolders, Mother's Basement). O prompt tutor está em `PROMPT_TUTOR.md`.
+Ficaram de fora de propósito: emulação de jogos comerciais e fontes não oficiais de mangá. Os níveis dos livros e jogos são estimativa minha.
+
+## 10. RedMagic 10S Pro (celular novo) e o tablet
+
+- O celular já é o centro do estudo: AnkiDroid, Kindle/KOReader, apps oficiais de mangá, Circle to Search para palavras soltas, visual novels e emuladores (lista em Ferramentas).
+- Para visual novel adulta e outras, a regra é: jogue o que você gosta, 10–20 min por dia, e marque no máximo 5 palavras por sessão.
+- **Tablet:** só compensa se a tela do celular incomodar de verdade na leitura de mangá, vídeo ou visual novel. Para estudo em si, o celular já resolve. Meu conselho é usar o RedMagic por 1–2 meses antes de decidir, e comprar só se você sentir falta.
