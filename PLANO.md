@@ -125,3 +125,22 @@ Ficaram de fora de propósito: emulação de jogos comerciais e fontes não ofic
 - O celular já é o centro do estudo: AnkiDroid, Kindle/KOReader, apps oficiais de mangá, Circle to Search para palavras soltas, visual novels e emuladores (lista em Ferramentas).
 - Para visual novel adulta e outras, a regra é: jogue o que você gosta, 10–20 min por dia, e marque no máximo 5 palavras por sessão.
 - **Tablet:** só compensa se a tela do celular incomodar de verdade na leitura de mangá, vídeo ou visual novel. Para estudo em si, o celular já resolve. Meu conselho é usar o RedMagic por 1–2 meses antes de decidir, e comprar só se você sentir falta.
+
+## 11. Sequência estrita (como no GitHub)
+
+- Dia conta com **10+ min** (estudo + imersão). Dia perdido **zera** a sequência, sem tolerância.
+- **Hoje:** cartão com os últimos 14 dias (✔ contou, ✘ perdido, tracejado = hoje em aberto) e quanto falta para o dia contar.
+- **Jornada:** calendário de 20 semanas com meses e dias da semana, dias perdidos em vermelho, e "X de Y dias desde o início". Toque num quadrado para ver o dia.
+
+## 12. Como o dia conta (estilo GitHub)
+
+Um dia conta com **qualquer um** destes: 10 min de estudo ou imersão (cronômetro ou manual), 10 acertos na Arena, 10 revisões do Anki registradas. Dia perdido zera a sequência diária.
+**Meta semanal:** padrão 5 de 7 dias (segunda a domingo, ajustável em Config). Semanas seguidas batendo a meta formam uma segunda sequência, mais tolerante.
+**Conquistas temáticas** (Dexter, Prison Break, From, Hannibal) por dias seguidos, semanas, revisões do Anki e backup.
+
+## 13. Gamificação (Moras, Loja, mascote)
+
+- **Moras:** +20 por dia que contou, +5 pelo login, +1 a cada 5 min de estudo/imersão, +25 por conquista. São só do site.
+- **Loja:** Selo de congelamento (60, máx. 2, protege um dia perdido até 3 dias atrás), Dica 50/50 na Arena (10), temas Wangsheng (Hu Tao), Fox River e Bay Harbor.
+- **Mascote:** fantasminha de chama, Spark ou imagem própria (Config). Mostra a sequência e uma frase do dia.
+- **Genshin em inglês:** grupo novo em Ferramentas e linha na rotina.
